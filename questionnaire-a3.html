@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Questionnaire Auto-Évaluation Portfolio A3</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f12711 0%, #f5af19 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: #333;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #f12711 0%, #f5af19 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            opacity: 0.95;
+            font-size: 1.1em;
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        .form-section {
+            margin-bottom: 30px;
+        }
+
+        .section-title {
+            font-size: 1.3em;
+            color: #e8590c;
+            margin-bottom: 20px;
+            font-weight: 600;
+            border-bottom: 3px solid #f12711;
+            padding-bottom: 10px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 500;
+            color: #333;
+        }
+
+        textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 1em;
+            resize: vertical;
+            min-height: 100px;
+            margin-bottom: 20px;
+            transition: border-color 0.3s;
+        }
+
+        textarea:focus {
+            outline: none;
+            border-color: #f12711;
+            background: #fff8f3;
+        }
+
+        .intro-box {
+            background: #fff3e8;
+            border-left: 4px solid #f12711;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 5px;
+            font-size: 0.95em;
+            line-height: 1.6;
+            color: #555;
+        }
+
+        .intro-box strong {
+            color: #d84315;
+        }
+
+        .question-group {
+            background: #f9f9f9;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border-left: 4px solid #f12711;
+        }
+
+        .question-group.domaine2 { border-left-color: #f5576c; }
+        .question-group.domaine3 { border-left-color: #4facfe; }
+        .question-group.domaine4 { border-left-color: #667eea; }
+
+        .question-text {
+            font-weight: 500;
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        .rating-scale {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .rating-btn {
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            background: white;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: 600;
+            transition: all 0.3s;
+            color: #666;
+        }
+
+        .rating-btn:hover {
+            border-color: #f12711;
+            background: #fff3e8;
+        }
+
+        .rating-btn.selected {
+            background: #f12711;
+            color: white;
+            border-color: #f12711;
+        }
+
+        .domaine2 .rating-btn.selected { background: #f5576c; border-color: #f5576c; }
+        .domaine3 .rating-btn.selected { background: #4facfe; border-color: #4facfe; }
+        .domaine4 .rating-btn.selected { background: #667eea; border-color: #667eea; }
+
+        .btn-submit {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #f12711 0%, #f5af19 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 20px;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(241, 39, 17, 0.3);
+        }
+
+        .results {
+            display: none;
+            background: #f5f7fa;
+            padding: 30px;
+            border-radius: 8px;
+            margin-top: 30px;
+        }
+
+        .results.show {
+            display: block;
+            animation: slideIn 0.5s ease;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .result-title {
+            font-size: 1.8em;
+            color: #e8590c;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .score-card {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border-left: 5px solid #f12711;
+        }
+
+        .score-card.domaine2 { border-left-color: #f5576c; }
+        .score-card.domaine3 { border-left-color: #4facfe; }
+        .score-card.domaine4 { border-left-color: #667eea; }
+
+        .score-card h3 {
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        .level-bar {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+
+        .level-segment {
+            height: 12px;
+            border-radius: 4px;
+            background: #e0e0e0;
+        }
+
+        .level-segment.active { background: #f12711; }
+        .score-card.domaine2 .level-segment.active { background: #f5576c; }
+        .score-card.domaine3 .level-segment.active { background: #4facfe; }
+        .score-card.domaine4 .level-segment.active { background: #667eea; }
+
+        .level-name {
+            font-weight: 600;
+            color: #e8590c;
+            margin-top: 10px;
+        }
+
+        .score-card.domaine2 .level-name { color: #f5576c; }
+        .score-card.domaine3 .level-name { color: #00a5cf; }
+        .score-card.domaine4 .level-name { color: #667eea; }
+
+        .global-score {
+            background: linear-gradient(135deg, #f12711 0%, #f5af19 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 8px;
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        .global-score h2 { margin-bottom: 10px; }
+
+        .score-number {
+            font-size: 3em;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .btn-restart {
+            margin-top: 20px;
+            padding: 12px 30px;
+            background: white;
+            color: #e8590c;
+            border: 2px solid white;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-restart:hover { background: #f5f7fa; }
+
+        .progress-bar {
+            width: 100%;
+            height: 6px;
+            background: #e0e0e0;
+            border-radius: 3px;
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #f12711 0%, #f5af19 100%);
+            width: 0%;
+            transition: width 0.3s;
+        }
+
+        .error-message {
+            background: #ffebee;
+            color: #c62828;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: none;
+        }
+
+        .error-message.show { display: block; }
+
+        @media (max-width: 768px) {
+            .header { padding: 30px 20px; }
+            .content { padding: 20px; }
+            .rating-scale { grid-template-columns: repeat(2, 1fr); }
+            .header h1 { font-size: 1.5em; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📋 Questionnaire Auto-Évaluation</h1>
+            <p>Portfolio A3 — L'Intégration : capturez votre pratique clinique EN DIRECT</p>
+        </div>
+
+        <div class="content">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+
+            <div class="error-message" id="errorMessage"></div>
+
+            <form id="surveyForm">
+                <div class="form-section">
+                    <div class="section-title">📍 Situation clinique du moment</div>
+
+                    <div class="intro-box">
+                        💡 <strong>Mode d'utilisation :</strong> Vous vivez une situation clinique significative <strong>EN CE MOMENT</strong> (une anamnèse, un soin, une consultation partagée, un moment de vigilance médicale). Remplissez ce questionnaire <strong>au présent</strong>, pour capturer votre pratique en direct. Vous pourrez le remplir <strong>plusieurs fois au cours de l'année</strong> avec différentes situations. À la fin de A3, vous choisirez les <strong>meilleures fiches</strong> pour votre portfolio final.
+                    </div>
+
+                    <label for="situation"><strong>Décrivez la situation clinique que vous vivez en ce moment.</strong> (Soyez aussi détaillé(e) que possible : quel patient ? quel moment du soin ? qu'est-ce qui vous met en tension entre sécurité, relation et raisonnement ?)</label>
+                    <textarea id="situation" name="situation" required placeholder="Écrivez la situation que vous vivez maintenant..."></textarea>
+                </div>
+
+                <!-- DOMAINE 1 : CONSTRUCTION DU RAISONNEMENT -->
+                <div class="form-section">
+                    <div class="section-title">🧭 Domaine 1 : Construction du Raisonnement (sécurité et pratique)</div>
+
+                    <div class="question-group">
+                        <div class="question-text">1. En ce MOMENT, ressentez-vous une tension entre appliquer strictement le protocole de sécurité (red flags) et écouter globalement le patient ?</div>
+                        <div class="rating-scale">
+                            <button type="button" class="rating-btn" data-value="1" data-question="d1q1">1 - Forte tension non gérée</button>
+                            <button type="button" class="rating-btn" data-value="2" data-question="d1q1">2 - Tension difficile à gérer</button>
+                            <button type="button" class="rating-btn" data-value="3" data-question="d1q1">3 - Tension que j'arrive à gérer</button>
+                            <button type="button" class="rating-btn" data-value="4" data-question="d1q1">4 - Les deux cohabitent avec aisance</button>
+                        </div>
+                    </div>
+
+                    <div class="question-group">
+                        <div class="question-text">2. Remarquez-vous quand une approche trop procédurale ralentit ou bloque votre recueil d'informations ?</div>
+                        <div class="rating-scale">
+                            <button type="button" class="rating-btn" data-value="1" data-question="d1q2">1 - Non, je ne le remarque pas</button>
+                            <button type="button" class="rating-btn" data-value="2" data-question="d1q2">2 - Parfois, après coup</button>
+                            <button type="button" class="rating-btn" data-value="3" data-question="d1q2">3 - Oui, sur le moment</button>
+                            <button type="button" class="rating-btn" data-value="4" data-question="d1q2">4 - Oui, et je l'ajuste en temps réel</button>
+                        </div>
+                    </div>
+
+                    <div class="question-group">
+                        <div class="question-text">3. Cherchez-vous à comprendre POURQUOI vous avez besoin de vous raccrocher au protocole ?</div>
+                        <div class="rating-scale">
+                            <button type="button" class="rating-btn" data-value="1" data-question="d1q3">1 - Non, je n'y réfléchis pas</button>
+                            <button type="button" class="rating-btn" data-value="2" data-question="d1q3">2 - Vaguement</button>
+                            <button type="button" class="rating-btn" data-value="3" data-question="d1q3">3 - Oui, je vois le lien avec mon insécurité</button>
+                            <button type="button" class="rating-btn" data-value="4" data-question="d1q3">4 - Oui, en profondeur</button>
+                        </div>
+                    </div>
+
+                    <div class="question-group">
+                        <div class="question-text">4. Réajustez-vous votre méthode pour garantir la sécurité médicale TOUT EN gardant une conversation fluide ?</div>
+                        <div class="rating-scale">
+                            <button type="button" class="rating-btn" data-value="1" data-question="d1q4">1 - Non, je reste rigide</button>
+                            <button type="button" class="rating-btn" data-value="2" data-question="d1q4">2 - Une tentative</button>
+                            <button type="button" class="rating-btn" data-value="3" data-question="d1q4">3 - Oui, j'y arrive souvent</button>
+                            <button type="button" class="rating-btn" data-value="4" data-question="d1q4">4 - Oui, c'est devenu naturel</button>
+                        </div>
+                    </div>
+
+                    <div class="question-group">
+                        <div class="question-text">5. Arrivez-vous à trier les données médicales essentielles de celles qui sont superflues pour le diagnostic d'opportunité ?</div>
+                        <div class="rating-scale">
+                            <button type="button" class="rating-btn" data-value="1" data-question="d1q5">1 - Non, je note tout pêle-mêle</button>
+                            <button type="button" class="rating-btn" data-value="2" data-question="d1q5">2 - Difficilement</button>
+                            <button type="button" class="rating-btn" data-value="3" data-question="d1q5">3 - Oui, plutôt bien</button>
+                            <button type="button" class="rating-btn" data-value="4" data-question="d1q5">4 - Oui, avec discernement clinique</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- DOMAINE 2 : POSTURE D'APPRENANT ET GESTION DES ÉMOTIONS -->
+                <div class="form-section">
+                    <div class="section-title">💫 Domaine 2 : Posture d'Apprenant et Gestion des Émotions</div>
+
+                    <div class="question-group domaine2">
+                        <div class="question-text">6. Vivez-vous en ce moment un stress intense ou une situation de nouveauté (interrogatoire qui s'enlise, intervention inattendue d'un tuteur) ?</div>
+                        <div class="rating-scale">
+                            <button type="button" class="rating-btn" data-value="1" data-question="d2q1">1 - Oui, et ça me submerge</button>
+                            <button type="button" class="rating-btn" data-value="2" data-question="d2q1">2 - Oui, c'est difficile</button>
+                            <button type="button" class="rating-btn" data-value="3" data-question="d2q1">3 - Oui, mais je tiens le cap</button>
+                            <button type="button" class="rating-btn" data-value="4" data-question="d2q1">4 - Oui, et je le gère sereinement</button>
+                        </div>
+                    </div>
+
+                    <div class="question-group domaine2">
+                        <div class="question-text">7. Remarquez-vous comment votre corps et votre esprit réagissent (hyper-contrôle, mutisme, robotisation du discours) ?</div>
+                        <div class="rating-scale">
+                            <button type="button" class="rating-btn" data-value="1" data-question="d2q2">1 - Non, je ne le perçois pas</button>
+                            <button type="button" class="rating-btn" data-value="2" data-question="d2q2">2 - Vaguement</button>
+                            <button type="button" class="rating-btn" data-value="3" data-question="d2q2">3 - Oui, je repère mes réactions</button>
+                            <button type="button" class="rating-btn" data-value="4" data-question="d2q2">4 - Oui, et je comprends leurs mécanismes</button>
+                        </div>
+                    </div>
+
+                    <div class="question-group domaine2">
+                        <div class="question-text">8. Mesurez-vous l'impact de ce mécanisme de défense sur le patient ET sur votre propre raisonnement ?</div>
+                        <div class="rating-scale">
+                            <button type="button" class="rating-btn" data-value="1" data-question="d2q3">1 - Non, je n'y pense pas</button>
+                            <button type="button" class="rating-btn" data-value="2" data-question="d2q3">2 - Un peu</button>
+                            <button type="button" class="rating-btn" data-value="3" data-question="d2q3">3 - Oui, je vois l'impact</button>
+                            <button type="button" class="rating-btn" data-value="4" data-question="d2q3">4 - Oui, sur le patient et sur ma pensée</button>
+                        </div>
+                    </div>
+
+                    <div class="question-group domaine2">
+                        <div class="question-text">9. Mettez-vous en place un moyen pour sortir du blocage (respiration, ancrage, demande d'aide explicite) ?</div>
+                        <div class="rating-scale">
+                            <button type="button" class="rating-btn" data-value="1" data-question="d2q4">1 - Non, je subis</button>
+                            <button type="button" class="rating-btn" data-value="2" data-question="d2q4">2 - J'essaie sans succès</button>
+                            <button type="button" class="rating-btn" data-value="3" data-question="d2q4">3 - Oui, une stratégie qui marche</button>
+                            <button type="button" class="rating-btn" data-value="4" data-question="d2q4">4 - Oui, plusieurs outils maîtrisés</button>
+                        </div>
+                    </div>
+
+                    <div class="question-group domaine2">
+                        <div class="question-text">10. Arrivez-vous à utiliser ce type d'émotion (stress, doute) comme un signal d'alerte clinique plutôt que comme un échec ?</div>
+                        <div class="rating-scale">
+                            <button type="button" class="rating-btn" data-value="1" data-question="d2q5">1 - Non, je le vis comme un échec</button>
+                            <button type="button" class="rating-btn" data-value="2" data-question="d2q5">2 - Je commence à le voir autrement</button>
+                            <button type="button" class="rating-btn" data-value="3" data-question="d2q5">3 - Oui, c'est un signal utile</button>
+                            <button type="button" class="rating-btn" data-value="4" data-question="d2q5">4 - Oui, c'est un véritable outil clinique</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- DOMAINE 3 : LE TOUCHER -->
+                <div class="form-section">
+                    <div class="section-title">🤲 Domaine 3 : Le Toucher</div>
+
+                    <div class="question-group domaine3">
+                        <div class="question-text">11. Sentez-vous parfois que votre toucher est "faux", trop hésitant ou trop intrusif ?</div>
+                        <div class="rating-scale">
+                            <button type="button" class="rating-btn" data-value="1" data-question="d3q1">1 - Oui, souvent, sans comprendre</button>
+                            <button type="button" class="rating-btn" data-value="2" data-question="d3q1">2 - Oui, parfois</button>
+                            <button type="button" class="rating-btn" data-value="3" data-question="d3q1">3 - Oui, et je le repère vite</button>
+                            <button type="button" class="rating-btn" data-value="4" data-question="d3q1">4 - Oui, et je sais le corriger</button>
+                        </div>
+                    </div>
+
+                    <div class="question-group domaine3">
+                        <div class="question-text">12. Remarquez-vous comment le patient réagit à ce contact (contraction, regard, silence) ?</div>
+                        <div class="rating-scale">
+                            <button type="button" class="rating-btn" data-value="1" data-question="d3q2">1 - Non, je me concentre sur ma main</button>
+                            <button type="button" class="rating-btn" data-value="2" data-question="d3q2">2 - Vaguement</button>
+                            <button type="button" class="rating-btn" data-value="3" data-question="d3q2">3 - Oui, je perçois ses réactions</button>
+                            <button type="button" class="rating-btn" data-value="4" data-question="d3q2">4 - Oui, et j'ajuste en conséquence</button>
+                        </div>
+                    </div>
+
+                    <div class="question-group domaine3">
+                        <div class="question-text">13. Vous interrogez-vous sur votre intention : rechercher une lésion OU prendre contact avec la personne ?</div>
+                        <div class="rating-scale">
+                            <button type="button" class="rating-btn" data-value="1" data-question="d3q3">1 - Non, je cherche juste la lésion</button>
+                            <button type="button" class="rating-btn" data-value="2" data-question="d3q3">2 - J'y pense un peu</button>
+                            <button type="button" class="rating-btn" data-value="3" data-question="d3q3">3 - Oui, je distingue les deux</button>
+                            <button type="button" class="rating-btn" data-value="4" data-question="d3q3">4 - Oui, et j'unis les deux intentions</button>
+                        </div>
+                    </div>
+
+                    <div class="question-group domaine3">
+                        <div class="question-text">14. Modifiez-vous votre dynamique palpatoire au fil du soin pour restaurer la confiance ?</div>
+                        <div class="rating-scale">
+                            <button type="button" class="rating-btn" data-value="1" data-question="d3q4">1 - Non, je garde le même contact</button>
+                            <button type="button" class="rating-btn" data-value="2" data-question="d3q4">2 - Une tentative</button>
+                            <button type="button" class="rating-btn" data-value="3" data-question="d3q4">3 - Oui, j'adapte mon toucher</button>
+                            <button type="button" class="rating-btn" data-value="4" data-question="d3q4">4 - Oui, finement, tout au long du soin</button>
+                        </div>
+                    </div>
+
+                    <div class="question-group domaine3">
+                        <div class="question-text">15. Voyez-vous votre toucher passer d'un simple "capteur biomécanique" à un outil de communication ?</div>
+                        <div class="rating-scale">
+                            <button type="button" class="rating-btn" data-value="1" data-question="d3q5">1 - Non, c'est juste un outil de mesure</button>
+                            <button type="button" class="rating-btn" data-value="2" data-question="d3q5">2 - Je commence à le sentir</button>
+                            <button type="button" class="rating-btn" data-value="3" data-question="d3q5">3 - Oui, mon toucher communique</button>
+                            <button type="button" class="rating-btn" data-value="4" data-question="d3q5">4 - Oui, c'est un vrai dialogue avec le patient</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- DOMAINE 4 : DYNAMIQUE COLLABORATIVE -->
+                <div class="form-section">
+                    <div class="section-title">🤝 Domaine 4 : Dynamique Collaborative</div>
+
+                    <div class="question-group domaine4">
+                        <div class="question-text">16. Vivez-vous des consultations partagées où l'intervention du tuteur (ou d'un pair) vous surprend ou vous frustre ?</div>
+                        <div class="rating-scale">
+                            <button type="button" class="rating-btn" data-value="1" data-question="d4q1">1 - Oui, et je le vis mal</button>
+                            <button type="button" class="rating-btn" data-value="2" data-question="d4q1">2 - Oui, c'est inconfortable</button>
+                            <button type="button" class="rating-btn" data-value="3" data-question="d4q1">3 - Oui, mais je l'accueille</button>
+                            <button type="button" class="rating-btn" data-value="4" data-question="d4q1">4 - Oui, et j'y vois une opportunité</button>
+                        </div>
+                    </div>
+
+                    <div class="question-group domaine4">
+                        <div class="question-text">17. Cherchez-vous à comprendre POURQUOI le tuteur oriente la consultation différemment de votre plan initial ?</div>
+                        <div class="rating-scale">
+                            <button type="button" class="rating-btn" data-value="1" data-question="d4q2">1 - Non, ça m'agace</button>
+                            <button type="button" class="rating-btn" data-value="2" data-question="d4q2">2 - Un peu</button>
+                            <button type="button" class="rating-btn" data-value="3" data-question="d4q2">3 - Oui, je cherche sa logique</button>
+                            <button type="button" class="rating-btn" data-value="4" data-question="d4q2">4 - Oui, et j'en tire un apprentissage</button>
+                        </div>
+                    </div>
+
+                    <div class="question-group domaine4">
+                        <div class="question-text">18. Reconnaissez-vous vos propres biais cognitifs ou votre manque de recul qui vous empêchaient de voir cette autre piste ?</div>
+                        <div class="rating-scale">
+                            <button type="button" class="rating-btn" data-value="1" data-question="d4q3">1 - Non, je pensais avoir raison</button>
+                            <button type="button" class="rating-btn" data-value="2" data-question="d4q3">2 - J'entrevois mes biais</button>
+                            <button type="button" class="rating-btn" data-value="3" data-question="d4q3">3 - Oui, je les identifie</button>
+                            <button type="button" class="rating-btn" data-value="4" data-question="d4q3">4 - Oui, et je comprends comment ils m'aveuglaient</button>
+                        </div>
+                    </div>
+
+                    <div class="question-group domaine4">
+                        <div class="question-text">19. Intégrez-vous cette critique ou ce changement de cap dans la suite de la prise en charge ?</div>
+                        <div class="rating-scale">
+                            <button type="button" class="rating-btn" data-value="1" data-question="d4q4">1 - Non, je reste sur mon plan</button>
+                            <button type="button" class="rating-btn" data-value="2" data-question="d4q4">2 - Partiellement</button>
+                            <button type="button" class="rating-btn" data-value="3" data-question="d4q4">3 - Oui, je réajuste ma prise en charge</button>
+                            <button type="button" class="rating-btn" data-value="4" data-question="d4q4">4 - Oui, pleinement et avec recul</button>
+                        </div>
+                    </div>
+
+                    <div class="question-group domaine4">
+                        <div class="question-text">20. Réfléchissez-vous à comment mieux présenter votre anamnèse au tuteur pour être davantage force de proposition ?</div>
+                        <div class="rating-scale">
+                            <button type="button" class="rating-btn" data-value="1" data-question="d4q5">1 - Non, je n'y pense pas</button>
+                            <button type="button" class="rating-btn" data-value="2" data-question="d4q5">2 - Vaguement</button>
+                            <button type="button" class="rating-btn" data-value="3" data-question="d4q5">3 - Oui, j'y réfléchis</button>
+                            <button type="button" class="rating-btn" data-value="4" data-question="d4q5">4 - Oui, et j'ai un plan concret pour progresser</button>
+                        </div>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-submit">Voir mes résultats</button>
+            </form>
+
+            <!-- RÉSULTATS -->
+            <div class="results" id="results">
+                <div class="result-title">✨ Vos résultats</div>
+
+                <div class="score-card">
+                    <h3>🧭 Domaine 1 : Construction du Raisonnement</h3>
+                    <div class="level-bar">
+                        <div class="level-segment" id="d1-1"></div>
+                        <div class="level-segment" id="d1-2"></div>
+                        <div class="level-segment" id="d1-3"></div>
+                        <div class="level-segment" id="d1-4"></div>
+                    </div>
+                    <div class="level-name" id="d1-level"></div>
+                </div>
+
+                <div class="score-card domaine2">
+                    <h3>💫 Domaine 2 : Posture d'Apprenant & Émotions</h3>
+                    <div class="level-bar">
+                        <div class="level-segment" id="d2-1"></div>
+                        <div class="level-segment" id="d2-2"></div>
+                        <div class="level-segment" id="d2-3"></div>
+                        <div class="level-segment" id="d2-4"></div>
+                    </div>
+                    <div class="level-name" id="d2-level"></div>
+                </div>
+
+                <div class="score-card domaine3">
+                    <h3>🤲 Domaine 3 : Le Toucher</h3>
+                    <div class="level-bar">
+                        <div class="level-segment" id="d3-1"></div>
+                        <div class="level-segment" id="d3-2"></div>
+                        <div class="level-segment" id="d3-3"></div>
+                        <div class="level-segment" id="d3-4"></div>
+                    </div>
+                    <div class="level-name" id="d3-level"></div>
+                </div>
+
+                <div class="score-card domaine4">
+                    <h3>🤝 Domaine 4 : Dynamique Collaborative</h3>
+                    <div class="level-bar">
+                        <div class="level-segment" id="d4-1"></div>
+                        <div class="level-segment" id="d4-2"></div>
+                        <div class="level-segment" id="d4-3"></div>
+                        <div class="level-segment" id="d4-4"></div>
+                    </div>
+                    <div class="level-name" id="d4-level"></div>
+                </div>
+
+                <div class="global-score">
+                    <h2>📊 Score Global</h2>
+                    <div class="score-number" id="globalScore">0/4</div>
+                    <p id="globalInterpretation"></p>
+                    <button type="button" class="btn-restart" onclick="location.reload()">➜ Analyser une autre situation</button>
+                </div>
+            </div>
+        </div>
+
+        <div style="background: #f5f5f5; padding: 30px 40px; text-align: center; border-top: 2px solid #e0e0e0; color: #666; font-size: 0.95em;">
+            <p style="margin-bottom: 10px;"><strong>💾 Comment utiliser ce questionnaire</strong></p>
+            <p>Ce questionnaire capture votre <strong>pratique clinique EN DIRECT</strong>. Vous pouvez le remplir <strong>plusieurs fois au cours de l'année</strong> avec différentes situations. Chaque fiche sera stockée. À la fin de A3, vous choisirez les <strong>meilleures fiches</strong> (celles qui montrent votre progression la plus claire) pour votre portfolio final.</p>
+            <p style="margin-top: 15px; font-size: 0.9em; color: #999;">Questionnaire A3 — Formation Ostéopathie | L'Intégration : clinique, sécurité, collaboration</p>
+        </div>
+    </div>
+
+    <script>
+        const form = document.getElementById('surveyForm');
+        const resultsDiv = document.getElementById('results');
+        const progressFill = document.getElementById('progressFill');
+        let responses = {};
+        const TOTAL_QUESTIONS = 20;
+        const DOMAINS = ['d1', 'd2', 'd3', 'd4'];
+
+        const levels = {
+            1: 'Récit Descriptif',
+            2: 'Constat / Bilan',
+            3: 'Analyse Transformatrice',
+            4: 'Intégration / Expertise'
+        };
+
+        document.querySelectorAll('.rating-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.preventDefault();
+                const question = btn.dataset.question;
+                const value = btn.dataset.value;
+
+                document.querySelectorAll(`[data-question="${question}"]`).forEach(b => {
+                    b.classList.remove('selected');
+                });
+
+                btn.classList.add('selected');
+                responses[question] = parseInt(value);
+                updateProgress();
+            });
+        });
+
+        function updateProgress() {
+            const answered = Object.keys(responses).length;
+            const progress = (answered / TOTAL_QUESTIONS) * 100;
+            progressFill.style.width = progress + '%';
+        }
+
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            const situation = document.getElementById('situation').value.trim();
+            if (!situation) {
+                showError('Veuillez décrire une situation clinique.');
+                return;
+            }
+
+            if (Object.keys(responses).length < TOTAL_QUESTIONS) {
+                showError('Veuillez répondre à toutes les questions.');
+                return;
+            }
+
+            calculateAndDisplayResults();
+        });
+
+        function showError(message) {
+            const errorMsg = document.getElementById('errorMessage');
+            errorMsg.textContent = message;
+            errorMsg.classList.add('show');
+            setTimeout(() => errorMsg.classList.remove('show'), 5000);
+        }
+
+        function calculateAndDisplayResults() {
+            let totalSum = 0;
+            DOMAINS.forEach(d => {
+                const avg = (responses[d+'q1'] + responses[d+'q2'] + responses[d+'q3'] + responses[d+'q4'] + responses[d+'q5']) / 5;
+                const level = getLevel(avg);
+                displayDomainResults(d, level);
+                totalSum += avg;
+            });
+
+            const globalAvg = totalSum / DOMAINS.length;
+            document.getElementById('globalScore').textContent = globalAvg.toFixed(2) + '/4';
+            document.getElementById('globalInterpretation').textContent = getGlobalInterpretation(globalAvg);
+
+            resultsDiv.classList.add('show');
+            form.style.display = 'none';
+            resultsDiv.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function getLevel(average) {
+            if (average <= 1.5) return 1;
+            if (average <= 2.5) return 2;
+            if (average <= 3.5) return 3;
+            return 4;
+        }
+
+        function displayDomainResults(domain, level) {
+            for (let i = 1; i <= 4; i++) {
+                const segment = document.getElementById(`${domain}-${i}`);
+                if (i <= level) {
+                    segment.classList.add('active');
+                }
+            }
+            document.getElementById(`${domain}-level`).textContent = `Niveau ${level} : ${levels[level]}`;
+        }
+
+        function getGlobalInterpretation(score) {
+            if (score <= 1.5) {
+                return 'Vous explorez encore cette situation clinique. Continuez à vous questionner sur ce que vous vivez entre sécurité, relation et raisonnement.';
+            } else if (score <= 2.5) {
+                return 'Vous avez une bonne prise de conscience. Allez plus loin en analysant vos mécanismes et ce que vos réactions révèlent de vous.';
+            } else if (score <= 3.5) {
+                return 'Vous démontrez une analyse réflexive clinique solide. Reliez maintenant ces apprentissages à votre construction de praticien autonome.';
+            } else {
+                return 'Excellent ! Vous intégrez votre pratique clinique dans une vision mature et sécuritaire du métier. Vous construisez une vraie identité de praticien.';
+            }
+        }
+    </script>
+</body>
+</html>
